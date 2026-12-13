@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'">
+<title>WhatsApp</title>
+<style>
+  /* GNOME-style header bar above the WhatsApp view (main.js TITLEBAR_HEIGHT = 36).
+     Colours arrive from WhatsApp's page so the bar follows its light/dark theme. */
+  @font-face {
+    font-family: "Inter WL";
+    src: url("../assets/fonts/inter-latin-wght.woff2") format("woff2");
+    font-weight: 100 900;
+  }
+  :root {
+    --bg: #0d0f12; --fg: #eceef1; --muted: rgba(236, 238, 241, .55);
+    --line: rgba(255, 255, 255, .055); --hover: rgba(255, 255, 255, .055); --pressed: rgba(255, 255, 255, .1);
+    --wash: #0b0d0f;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f6f8; --fg: #0f1720; --muted: rgba(15, 23, 32, .56);
+      --line: rgba(15, 23, 42, .07); --hover: rgba(15, 23, 42, .045); --pressed: rgba(15, 23, 42, .085);
+      --wash: #eceff3;
+    }
+  }
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  #bar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 36px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    border-radius: 12px 12px 0 0;
+    font: 600 13px "Inter WL", "Ubuntu Sans", system-ui, sans-serif;
+    color: var(--muted);
+    -webkit-font-smoothing: antialiased;
+    -webkit-app-region: drag;
+    user-select: none;
+    transition: background-color .2s ease;
+  }
+  html.square #bar { border-radius: 0; }
+
+  /* Boot splash: fills the window under WhatsApp's (transparent) view until its page paints over it */
+  #splash {
+    position: fixed;
+    inset: 36px 0 0 0;
+    display: grid;
+    place-items: center;
+    background: var(--wash);
+    border-radius: 0 0 20px 20px;
+  }
+  html.square #splash { border-radius: 0; }
+  #splash img { width: 72px; height: 72px; opacity: .22; filter: grayscale(1); animation: breathe 1.6s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: .38; transform: scale(1.04); } }
+  @media (prefers-reduced-motion: reduce) { #splash img { animation: none; } }
+  .buttons { position: absolute; right: 10px; display: flex; gap: 10px; -webkit-app-region: no-drag; }
+  button {
+    width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--fg); background: var(--hover);
+    transition: background-color .15s ease, color .15s ease;
+  }
+  button:hover { background: var(--pressed); }
+  #close:hover { background: #e5484d; color: #fff; }
+  svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+</style>
+</head>
+<body>
+  <div id="splash"><img src="../assets/icons/icon-128x128.png" alt=""></div>
+  <div id="bar">
+    <span id="title">WhatsApp</span>
+    <div class="buttons">
+      <button id="minimize" aria-label="Minimize"><svg viewBox="0 0 16 16"><path d="M4 8.5h8"/></svg></button>
+      <button id="maximize" aria-label="Maximize"><svg viewBox="0 0 16 16"><rect x="4.5" y="4.5" width="7" height="7" rx="1.5"/></svg></button>
+      <button id="close" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M5 5l6 6M11 5l-6 6"/></svg></button>
+    </div>
+  </div>
+<script>
+  for (const id of ['minimize', 'maximize', 'close']) {
+    document.getElementById(id).addEventListener('click', () => titlebar.control(id));
+  }
+  titlebar.on('title', (t) => { document.getElementById('title').textContent = t; });
+  titlebar.on('window-shape', (square) => document.documentElement.classList.toggle('square', square));
+  titlebar.on('theme-colors', (c) => {
+    for (const [k, v] of Object.entries(c)) if (v) document.documentElement.style.setProperty('--' + k, v);
+  });
+</script>
+</body>
+</html>

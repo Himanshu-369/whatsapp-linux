@@ -1,0 +1,6 @@
+<!-- Tray icon: same bubble, simplified for 16-32 px -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#1fbf7a"/>
+  <path d="M20 15h24a10 10 0 0 1 10 10v11a10 10 0 0 1-10 10H30l-10 7.5c-.9.7-2.1-.1-2-1.2l.8-6.6A10 10 0 0 1 10 36V25a10 10 0 0 1 10-10z" fill="#fff"/>
+  <circle cx="23.5" cy="30.5" r="3" fill="#13a36c"/><circle cx="32" cy="30.5" r="3" fill="#13a36c"/><circle cx="40.5" cy="30.5" r="3" fill="#13a36c"/>
+</svg>

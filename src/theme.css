@@ -1,0 +1,237 @@
+/*
+ * WhatsApp Linux "Personal" theme.
+ * The dark/light token selectors below are placeholders: preload.js swaps them for the selectors
+ * WhatsApp Web currently uses to declare its WDS theme tokens (hashed classes that
+ * change between WA releases), so these values win on every themed subtree.
+ */
+
+@font-face {
+  font-family: "Inter WL";
+  src: url("__INTER_WOFF2__") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Midnight (dark) ---------- */
+.wl-dark {
+  --WDS-app-wash: #0b0d0f !important;
+  --WDS-background-wash-plain: #0b0d0f !important;
+  --WDS-background-wash-inset: #0b0d0f !important;
+  --WDS-background-elevated-wash-plain: #14171a !important;
+  --WDS-background-elevated-wash-inset: #14171a !important;
+  --WDS-surface-default: #111316 !important;
+  --WDS-surface-emphasized: #0d0f12 !important;
+  --WDS-surface-elevated-default: #1a1d21 !important;
+  --WDS-surface-elevated-emphasized: #22262b !important;
+  --WDS-surface-highlight: rgba(255, 255, 255, .055) !important;
+  --WDS-surface-pressed: rgba(255, 255, 255, .1) !important;
+  --WDS-lines-divider: rgba(255, 255, 255, .055) !important;
+  --WDS-lines-outline-deemphasized: rgba(255, 255, 255, .08) !important;
+  --WDS-content-default: #eceef1 !important;
+  --WDS-content-action-default: #eceef1 !important;
+  --WDS-content-deemphasized: rgba(236, 238, 241, .55) !important;
+  --WDS-accent: #2fd67f !important;
+  --WDS-accent-deemphasized: rgba(47, 214, 127, .14) !important;
+  --WDS-content-action-emphasized: #2fd67f !important;
+  --WDS-content-external-link: #4fdc93 !important;
+  --WDS-content-read: #5cc8ff !important;
+  --WDS-systems-bubble-surface-outgoing: #0f5a42 !important;
+  --WDS-systems-bubble-surface-incoming: #1b1f24 !important;
+  --WDS-systems-bubble-surface-system: #171a1e !important;
+  --WDS-systems-bubble-surface-e2e: #171a1e !important;
+  --WDS-systems-chat-surface-composer: #1b1f24 !important;
+  --WDS-systems-chat-surface-tray: #111316 !important;
+  --WDS-systems-chat-background-wallpaper: #0e1013 !important;
+  --WDS-systems-chat-foreground-wallpaper: rgba(255, 255, 255, .03) !important;
+  --splashscreen-startup-background: #0b0d0f !important;
+  --splashscreen-startup-background-plain: #0b0d0f !important;
+  --wl-glow: rgba(47, 214, 127, .07);
+  --wl-shadow: 0 1px 1px rgba(0, 0, 0, .25), 0 2px 8px rgba(0, 0, 0, .18);
+  --wl-pop-shadow: 0 12px 40px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06);
+}
+
+/* ---------- Daylight (light) ---------- */
+.wl-light {
+  --WDS-app-wash: #eceff3 !important;
+  --WDS-background-wash-plain: #eceff3 !important;
+  --WDS-background-wash-inset: #eceff3 !important;
+  --WDS-background-elevated-wash-plain: #f7f8fa !important;
+  --WDS-background-elevated-wash-inset: #f7f8fa !important;
+  --WDS-surface-default: #ffffff !important;
+  --WDS-surface-emphasized: #f4f6f8 !important;
+  --WDS-surface-elevated-default: #ffffff !important;
+  --WDS-surface-elevated-emphasized: #f1f3f6 !important;
+  --WDS-surface-highlight: rgba(15, 23, 42, .045) !important;
+  --WDS-surface-pressed: rgba(15, 23, 42, .085) !important;
+  --WDS-lines-divider: rgba(15, 23, 42, .07) !important;
+  --WDS-content-default: #0f1720 !important;
+  --WDS-content-action-default: #0f1720 !important;
+  --WDS-content-deemphasized: rgba(15, 23, 32, .56) !important;
+  --WDS-accent: #12a150 !important;
+  --WDS-accent-deemphasized: rgba(18, 161, 80, .12) !important;
+  --WDS-content-action-emphasized: #0f9147 !important;
+  --WDS-systems-bubble-surface-outgoing: #d9f7e2 !important;
+  --WDS-systems-bubble-surface-incoming: #ffffff !important;
+  --WDS-systems-chat-surface-composer: #ffffff !important;
+  --WDS-systems-chat-background-wallpaper: #f2f0eb !important;
+  --WDS-systems-chat-foreground-wallpaper: rgba(15, 23, 42, .045) !important;
+  --splashscreen-startup-background: #eceff3 !important;
+  --splashscreen-startup-background-plain: #eceff3 !important;
+  --wl-glow: rgba(18, 161, 80, .06);
+  --wl-shadow: 0 1px 1px rgba(15, 23, 42, .06), 0 2px 6px rgba(15, 23, 42, .06);
+  --wl-pop-shadow: 0 12px 36px rgba(15, 23, 42, .16), 0 0 0 1px rgba(15, 23, 42, .06);
+}
+
+/* ---------- Typography ---------- */
+body, body * {
+  font-family: "Inter WL", "Ubuntu Sans", "Noto Sans", system-ui, sans-serif !important;
+}
+body :is(code, pre), body :is(code, pre) * {
+  font-family: "Ubuntu Sans Mono", "Ubuntu Mono", monospace !important;
+}
+body {
+  font-feature-settings: "cv11", "ss01", "ss03";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.003em;
+}
+
+/* ---------- Chat surface ---------- */
+#main {
+  background-image: radial-gradient(900px 520px at 100% 0%, var(--wl-glow), transparent 70%),
+                    radial-gradient(700px 480px at 0% 100%, var(--wl-glow), transparent 70%);
+}
+header[data-testid="conversation-header"] {
+  border-bottom: 1px solid var(--WDS-lines-divider);
+}
+
+/* Bubbles: softer, rounder, iMessage-grade, no tails */
+[data-testid="msg-container"] > div {
+  border-radius: 22px !important;
+  box-shadow: var(--wl-shadow) !important;
+}
+[data-testid="msg-container"] > span[data-testid="tail-out"] + div { border-top-right-radius: 8px !important; }
+[data-testid="msg-container"] > span[data-testid="tail-in"] + div { border-top-left-radius: 8px !important; }
+[data-testid="msg-container"] > span[data-testid^="tail-"] { display: none !important; }
+[data-testid="msg-container"] img, [data-testid="msg-container"] video,
+[data-testid="msg-container"] [data-testid="document-thumb"] { border-radius: 18px !important; }
+
+/* Messages glide in */
+[data-testid="conversation-panel-messages"] [role="row"] {
+  animation: wl-rise .22s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes wl-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Composer floats */
+footer [data-testid="compose-box"] > span > div > div {
+  border-radius: 28px !important;
+  box-shadow: var(--wl-shadow);
+}
+
+/* ---------- Chat list ---------- */
+#pane-side [data-testid="cell-frame-container"] {
+  transition: background-color .16s ease;
+}
+#pane-side [role="gridcell"] > div > div, #pane-side [role="listitem"] > div {
+  border-radius: 18px !important;
+  transition: background-color .16s ease, transform .16s ease;
+}
+#pane-side [role="gridcell"] > div > div:active { transform: scale(.992); }
+[data-testid="filter-button"], #all-filter, #new-filter, button[id^="label_item"] {
+  transition: background-color .16s ease, color .16s ease;
+}
+
+/* ---------- Dialogs, search, chips ---------- */
+[data-animate-modal-popup] { border-radius: 24px !important; }
+[data-testid="chat-list-search-container"] > div, [data-testid="chat-list-search-container"] div:has(> input) { border-radius: 999px !important; }
+
+/* ---------- Menus & popovers ---------- */
+#wa-popovers-bucket [role="application"], #wa-popovers-bucket ul[role="menu"],
+#wa-popovers-bucket div[role="menu"], [data-animate-dropdown-item] {
+  border-radius: 20px !important;
+}
+#wa-popovers-bucket > div > div, #wa-popovers-bucket [role="menu"] {
+  box-shadow: var(--wl-pop-shadow) !important;
+}
+
+/* ---------- Motion for every interactive control ---------- */
+button, [role="button"], [role="tab"] {
+  transition: background-color .15s ease, color .15s ease, opacity .15s ease;
+}
+:is(button, [role="button"], [role="tab"]):focus-visible {
+  outline: 2px solid var(--WDS-accent) !important;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+::selection { background: var(--WDS-accent-deemphasized); }
+
+/* ---------- Scrollbars: hairline, only while hovering the list ---------- */
+::-webkit-scrollbar { width: 10px !important; height: 10px !important; background: transparent !important; }
+::-webkit-scrollbar-track { background: transparent !important; }
+::-webkit-scrollbar-thumb {
+  background: transparent !important;
+  border: 3px solid transparent !important;
+  background-clip: padding-box !important;
+  border-radius: 10px !important;
+}
+:hover::-webkit-scrollbar-thumb { background-color: rgba(128, 128, 128, .35) !important; }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(128, 128, 128, .6) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Home pane greeting ---------- */
+#wl-greeting {
+  text-align: center;
+  margin-bottom: 36px;
+  animation: wl-rise .5s cubic-bezier(.2, .8, .2, 1) both;
+}
+#wl-greeting .wl-clock {
+  font-size: 76px;
+  font-weight: 250;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--WDS-content-default);
+}
+#wl-greeting .wl-hello {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 450;
+  color: var(--WDS-content-deemphasized);
+}
+/* Newer WhatsApp centers its content box with auto margins; let the greeting take the top auto
+   margin so clock + buttons sit centered as one group */
+[data-testid="intro-panel"] > #wl-greeting { margin-top: auto; }
+[data-testid="intro-panel"] > #wl-greeting ~ [data-testid="intro-panel-content"] { margin-top: 0 !important; }
+[data-testid="intro-panel"] {
+  background-image: radial-gradient(520px 360px at 50% 46%, var(--wl-glow), transparent 75%);
+}
+
+/* ---------- Rounded frameless window (transparent window, page draws the shape) ---------- */
+/* Both transparent: a body background would otherwise propagate to the whole canvas and fill the corners */
+html, body { background: transparent !important; }
+body {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  /* clip-path, not border-radius: it also clips fixed/composited descendants.
+     Top corners belong to the separate title bar page above this view. */
+  clip-path: inset(0 round 0 0 20px 20px);
+}
+html[data-wl-square] body { clip-path: none; }
+
+/* ---------- Loading screen ---------- */
+/* WA's logo shimmer is an ::after band tinted with its own stock background (#161717);
+   on our palette that showed as light boxes sweeping across the logo. Retint to our wash. */
+[data-testid="wa-web-loading-screen"] > div:first-child::after {
+  --wl-veil: color-mix(in srgb, var(--WDS-app-wash) 50%, transparent);
+  background-image: linear-gradient(to right, var(--wl-veil) 0%, var(--wl-veil) 33.33%, transparent 44.1%,
+    transparent 55.8%, var(--wl-veil) 66.66%, var(--wl-veil) 100%) !important;
+}

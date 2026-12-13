@@ -1,0 +1,65 @@
+{
+  "name": "whatsapp-linux",
+  "productName": "WhatsApp Linux",
+  "version": "1.0.0",
+  "description": "Unofficial, lightweight WhatsApp desktop client for Linux (wraps WhatsApp Web)",
+  "main": "src/main.js",
+  "desktopName": "whatsapp-linux.desktop",
+  "scripts": {
+    "start": "electron --no-sandbox .",
+    "build": "electron-builder --linux"
+  },
+  "keywords": [
+    "whatsapp",
+    "whatsapp-web",
+    "desktop",
+    "linux",
+    "electron",
+    "appimage",
+    "wayland"
+  ],
+  "author": "Himanshu-369",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.himanshu369.whatsapplinux",
+    "productName": "WhatsApp Linux",
+    "directories": {
+      "output": "dist"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "tar.gz"
+      ],
+      "category": "Network;Chat;InstantMessaging;",
+      "icon": "assets/icons/icon-512x512.png",
+      "synopsis": "Unofficial WhatsApp desktop client for Linux",
+      "description": "Unofficial WhatsApp Web desktop client for Linux with tray, native notifications, calling support and a polished theme. Not affiliated with WhatsApp or Meta.",
+      "executableName": "whatsapp",
+      "executableArgs": [
+        "--no-sandbox"
+      ]
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "artifactName": "WhatsApp-Linux-${version}-${arch}.${ext}",
+    "extraResources": [
+      {
+        "from": "assets/icons/icon-512x512.png",
+        "to": "icon.png"
+      }
+    ]
+  },
+  "homepage": "https://github.com/Himanshu-369/whatsapp-linux",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Himanshu-369/whatsapp-linux.git"
+  }
+}

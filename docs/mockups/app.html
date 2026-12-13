@@ -1,0 +1,211 @@
+<!doctype html>
+<!--
+  README screenshot mockup of whatsapp-linux with the Personal theme. All names, messages and
+  avatars are invented. Variants (URL hash): home, chat, light, mac, viewer.
+  Render: npx electron docs/mockups/render.js docs/mockups/app.html#chat out.png 1440 900 2
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Inter WL"; src: url("../../assets/fonts/inter-latin-wght.woff2") format("woff2"); font-weight: 100 900; }
+  :root {
+    --wash: #0b0d0f; --surface: #111316; --rail: #0d0f12; --elev: #1a1d21; --hl: rgba(255,255,255,.055);
+    --pressed: rgba(255,255,255,.1); --line: rgba(255,255,255,.055); --fg: #eceef1; --muted: rgba(236,238,241,.55);
+    --accent: #2fd67f; --accent-soft: rgba(47,214,127,.14); --out: #0f5a42; --in: #1b1f24; --wall: #0e1013;
+    --doodle: rgba(255,255,255,.03); --glow: rgba(47,214,127,.07); --read: #5cc8ff;
+    --shadow: 0 1px 1px rgba(0,0,0,.25), 0 2px 8px rgba(0,0,0,.18);
+  }
+  .light {
+    --wash: #eceff3; --surface: #ffffff; --rail: #f4f6f8; --elev: #ffffff; --hl: rgba(15,23,42,.045);
+    --pressed: rgba(15,23,42,.085); --line: rgba(15,23,42,.07); --fg: #0f1720; --muted: rgba(15,23,32,.56);
+    --accent: #12a150; --accent-soft: rgba(18,161,80,.12); --out: #d9f7e2; --in: #ffffff; --wall: #f2f0eb;
+    --doodle: rgba(15,23,42,.045); --glow: rgba(18,161,80,.06); --read: #34a4e0;
+    --shadow: 0 1px 1px rgba(15,23,42,.06), 0 2px 6px rgba(15,23,42,.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font: 14px/1.35 "Inter WL", system-ui, sans-serif; -webkit-font-smoothing: antialiased; letter-spacing: -.003em;
+    background: radial-gradient(1200px 700px at 15% 10%, #2a4a5f 0%, transparent 60%),
+                radial-gradient(900px 700px at 90% 90%, #4b2f5e 0%, transparent 55%), #161a22;
+    display: grid; place-items: center; color: var(--fg);
+  }
+  body.lightbg { background: radial-gradient(1200px 700px at 15% 10%, #cfe7f5 0%, transparent 60%), radial-gradient(900px 700px at 90% 90%, #f3dcef 0%, transparent 55%), #e9edf3; }
+
+  .win { color: var(--fg); width: 1280px; height: 800px; border-radius: 12px 12px 20px 20px; overflow: hidden; display: flex; flex-direction: column;
+         background: var(--wash); box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06); }
+  .titlebar { height: 36px; flex: none; position: relative; display: flex; align-items: center; justify-content: center;
+              background: var(--rail); border-bottom: 1px solid var(--line); font-weight: 600; font-size: 13px; color: var(--muted); }
+  .wbtns { position: absolute; right: 10px; display: flex; gap: 10px; }
+  .wbtns span { width: 24px; height: 24px; border-radius: 50%; background: var(--hl); display: grid; place-items: center; }
+  .wbtns svg { width: 16px; height: 16px; fill: none; stroke: var(--fg); stroke-width: 1.6; stroke-linecap: round; }
+  .body { flex: 1; display: flex; min-height: 0; position: relative; }
+
+  .rail { width: 64px; background: var(--rail); display: flex; flex-direction: column; align-items: center; padding: 10px 0; gap: 6px; border-right: 1px solid var(--line); }
+  .rail .it { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; position: relative; color: var(--muted); }
+  .rail .it.on { background: var(--hl); color: var(--fg); }
+  .rail .sep { width: 32px; height: 1px; background: var(--line); margin: 4px 0; }
+  .rail .grow { flex: 1; }
+  .badge { position: absolute; top: -2px; right: -4px; background: var(--accent); color: #062b1b; font-size: 11px; font-weight: 700; border-radius: 10px; padding: 1px 5px; }
+  .dot { position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .mac .ico { stroke-width: 1.5; }
+  .ico.fill { fill: currentColor; }
+  .me { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#f6a35b,#e05d7a); }
+
+  .side { width: 420px; background: var(--surface); display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+  .sidehead { display: flex; align-items: center; padding: 14px 16px 8px 20px; }
+  .sidehead h1 { font-size: 22px; font-weight: 700; margin: 0; flex: 1; letter-spacing: -.02em; }
+  .hbtn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--fg); }
+  .hbtn.new { background: var(--accent); color: #062b1b; margin-left: 6px; }
+  .search { margin: 6px 16px 10px; height: 40px; border-radius: 999px; background: var(--hl); display: flex; align-items: center; gap: 10px; padding: 0 14px; color: var(--muted); }
+  .search .ico { width: 18px; height: 18px; }
+  .chips { display: flex; gap: 8px; padding: 0 16px 8px; }
+  .chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-weight: 500; font-size: 13.5px; }
+  .chip.on { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .list { flex: 1; overflow: hidden; padding: 0 8px; }
+  .row { display: flex; gap: 14px; align-items: center; padding: 10px 12px; border-radius: 18px; }
+  .row.sel { background: var(--hl); }
+  .av { width: 48px; height: 48px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 17px; }
+  .rmain { flex: 1; min-width: 0; }
+  .rtop, .rbot { display: flex; align-items: center; gap: 8px; }
+  .name { flex: 1; font-size: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .time { font-size: 12px; color: var(--muted); }
+  .time.new { color: var(--accent); font-weight: 600; }
+  .prev { flex: 1; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cnt { background: var(--accent); color: #062b1b; font-size: 11.5px; font-weight: 700; border-radius: 10px; padding: 1px 7px; }
+  .tick { color: var(--read); font-size: 13px; }
+
+  .main { flex: 1; display: flex; flex-direction: column; background: var(--wall);
+          background-image: radial-gradient(900px 520px at 100% 0%, var(--glow), transparent 70%), radial-gradient(700px 480px at 0% 100%, var(--glow), transparent 70%); position: relative; }
+  .home { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+          background-image: radial-gradient(520px 360px at 50% 46%, var(--glow), transparent 75%); }
+  .clock { font-size: 76px; font-weight: 250; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .hello { margin-top: 12px; font-size: 15px; font-weight: 450; color: var(--muted); }
+  .tiles { display: flex; gap: 36px; margin-top: 40px; }
+  .tile { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; }
+  .tile span { width: 56px; height: 56px; border-radius: 50%; background: var(--hl); display: grid; place-items: center; }
+
+  .chathead { height: 64px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .chathead .av { width: 40px; height: 40px; font-size: 15px; }
+  .chathead .t { flex: 1; } .chathead .t b { display: block; font-size: 16px; font-weight: 600; } .chathead .t small { color: var(--muted); font-size: 13px; }
+  .msgs { flex: 1; padding: 18px 64px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; justify-content: flex-end; }
+  .daychip { align-self: center; background: var(--elev); color: var(--muted); font-size: 12.5px; padding: 5px 12px; border-radius: 10px; margin: 8px 0; }
+  .b { max-width: 62%; padding: 7px 10px 6px 12px; border-radius: 22px; box-shadow: var(--shadow); position: relative; font-size: 14.5px; }
+  .b.in { align-self: flex-start; background: var(--in); border-top-left-radius: 8px; }
+  .b.out { align-self: flex-end; background: var(--out); border-top-right-radius: 8px; }
+  .b.cont.in { border-top-left-radius: 22px; } .b.cont.out { border-top-right-radius: 22px; }
+  .b .who { display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .b .meta { float: right; margin: 6px 0 -4px 10px; font-size: 11px; color: var(--muted); }
+  .b .meta .tick { margin-left: 3px; font-size: 12px; }
+  .photo { width: 280px; height: 160px; border-radius: 18px; margin: 2px -6px 4px -8px;
+           background: linear-gradient(160deg,#ffb86b 0%,#ff7e7e 35%,#7a5cff 70%,#2c3e78 100%); position: relative; overflow: hidden; }
+  .photo::after { content: ""; position: absolute; inset: auto -10% -30% -10%; height: 70%; background: radial-gradient(60% 100% at 50% 100%, #10162b 0%, #1d2a52 60%, transparent 61%); }
+  .photo::before { content: ""; position: absolute; left: 60%; top: 22%; width: 54px; height: 54px; border-radius: 50%; background: #fff3c9; box-shadow: 0 0 60px 20px rgba(255,220,150,.5); }
+  .composer { margin: 0 16px 14px; height: 52px; border-radius: 28px; background: var(--in); box-shadow: var(--shadow); display: flex; align-items: center; gap: 14px; padding: 0 16px; color: var(--muted); }
+  .composer .grow { flex: 1; }
+
+  .viewer { position: absolute; inset: 0; background: rgba(8,10,12,.96); display: flex; flex-direction: column; }
+  .viewer .vh { height: 60px; display: flex; align-items: center; gap: 12px; padding: 0 20px; color: #eceef1; }
+  .viewer .vh .t { flex: 1; } .viewer .vh .t b { display: block; font-size: 15px; } .viewer .vh .t small { color: rgba(236,238,241,.55); }
+  .viewer .vh .acts { display: flex; gap: 22px; color: #eceef1; }
+  .viewer .stage { flex: 1; display: grid; place-items: center; }
+  .viewer .stage .photo { width: 640px; height: 420px; margin: 0; }
+  .viewer .thumbs { height: 90px; display: flex; justify-content: center; align-items: center; gap: 8px; border-top: 1px solid rgba(255,255,255,.06); }
+  .viewer .thumbs .photo { width: 56px; height: 56px; border-radius: 10px; margin: 0; opacity: .5; }
+  .viewer .thumbs .photo.on { opacity: 1; outline: 2px solid #2fd67f; }
+</style>
+</head>
+<body>
+<div class="win" id="win">
+  <div class="titlebar"><span id="title">(12) WhatsApp</span>
+    <div class="wbtns">
+      <span><svg viewBox="0 0 16 16"><path d="M4 8.5h8"/></svg></span>
+      <span><svg viewBox="0 0 16 16"><rect x="4.5" y="4.5" width="7" height="7" rx="1.5"/></svg></span>
+      <span><svg viewBox="0 0 16 16"><path d="M5 5l6 6M11 5l-6 6"/></svg></span>
+    </div>
+  </div>
+  <div class="body">
+    <nav class="rail" id="rail"></nav>
+    <aside class="side">
+      <div class="sidehead"><h1>WhatsApp</h1><span class="hbtn" data-i="ic-more-vert"></span><span class="hbtn new" data-i="wds-ic-new-chat"></span></div>
+      <div class="search"><span data-i="ic-search"></span>Search or start a new chat</div>
+      <div class="chips"><span class="chip on">All</span><span class="chip">Unread 12</span><span class="chip">Favourites</span><span class="chip">Groups 4</span></div>
+      <div class="list" id="list"></div>
+    </aside>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+<script>var module = {}; // mac-icons.js is CommonJS; this lets it load in a page</script>
+<script src="../../src/mac-icons.js"></script>
+<script>
+  // ICONS comes from src/mac-icons.js (top-level const shared between classic scripts)
+  const variant = location.hash.slice(1) || 'home';
+  const mac = variant === 'mac';
+  if (variant === 'light') { document.getElementById('win').classList.add('light'); document.body.classList.add('lightbg'); }
+  if (mac) document.getElementById('win').classList.add('mac');
+  const icon = (name, filled) => `<svg class="ico${filled ? ' fill' : ''}" viewBox="0 0 24 24">${ICONS[name]}</svg>`;
+  for (const el of document.querySelectorAll('[data-i]')) el.innerHTML = icon(el.dataset.i);
+
+  document.getElementById('rail').innerHTML = `
+    <span class="it on">${icon('wds-ic-chat', true)}<b class="badge">12</b></span>
+    <span class="it">${icon('ic-call')}</span>
+    <span class="it">${icon('wds-ic-status')}<i class="dot"></i></span>
+    <span class="it">${icon('wds-ic-channels')}</span>
+    <span class="it">${icon('wds-ic-communities')}</span>
+    <span class="sep"></span><span class="grow"></span>
+    <span class="it">${icon('ic-filter')}</span>
+    <span class="it"><i class="me"></i></span>`;
+
+  const chats = [
+    ['Design Team', 'Priya: Final mockups are up 🎨', '4:12 pm', 3, '#7c5cff', 'DT'],
+    ['Mom', 'Did you eat? 🍲', '3:58 pm', 1, '#e0607e', 'M'],
+    ['Aarav Mehta', '✓✓ Sounds good, see you at 7', '3:41 pm', 0, '#2f9bd6', 'AM'],
+    ['Weekend Trek 🏔️', 'Rohan: Bus leaves at 5:30 sharp', '2:15 pm', 6, '#1fa971', 'WT'],
+    ['Ananya Iyer', '📷 Photo', '1:02 pm', 0, '#f08a3c', 'AI'],
+    ['Book Club', 'Kabir: Next pick is Project Hail Mary', '11:20 am', 2, '#c0478f', 'BC'],
+    ['Rohan Gupta', '✓✓ Sending the invoice now', 'Yesterday', 0, '#4a74e8', 'RG'],
+    ['Office Lunch', 'Meera: Biryani or pizza?', 'Yesterday', 0, '#b8902d', 'OL'],
+    ['Dev Notes (You)', '📄 release-checklist.md', 'Yesterday', 0, '#3b8b7e', 'ME'],
+    ['Kabir Singh', 'Haha that is perfect 😂', 'Monday', 0, '#8a5cd6', 'KS']
+  ];
+  const selected = variant === 'chat' || variant === 'light' || variant === 'mac' || variant === 'viewer' ? 0 : -1;
+  document.getElementById('list').innerHTML = chats.map(([n, p, t, c, col, ini], i) => `
+    <div class="row${i === selected ? ' sel' : ''}"><div class="av" style="background:${col}">${ini}</div>
+      <div class="rmain"><div class="rtop"><span class="name">${n}</span><span class="time${c ? ' new' : ''}">${t}</span></div>
+      <div class="rbot"><span class="prev">${p.replace('✓✓', '<span class="tick">✓✓</span>')}</span>${c ? `<span class="cnt">${c}</span>` : ''}</div></div></div>`).join('');
+
+  const main = document.getElementById('main');
+  if (variant === 'home') {
+    main.innerHTML = `<div class="home"><div class="clock">4:20 PM</div><div class="hello">Good afternoon · Friday, December 4</div>
+      <div class="tiles"><div class="tile"><span>${icon('ic-description')}</span>Send document</div>
+      <div class="tile"><span>${icon('ic-person-add')}</span>Add contact</div>
+      <div class="tile"><span>${icon('wds-ic-communities')}</span>New group</div></div></div>`;
+  } else {
+    const m = (cls, who, text, time, tick) => `<div class="b ${cls}">${who ? `<span class="who" style="color:${who[1]}">${who[0]}</span>` : ''}${text}<span class="meta">${time}${tick ? '<span class="tick">✓✓</span>' : ''}</span></div>`;
+    main.innerHTML = `
+      <div class="chathead"><div class="av" style="background:#7c5cff">DT</div><div class="t"><b>Design Team</b><small>Priya, Kabir, Meera, You</small></div>
+        <span class="hbtn">${icon('ic-search')}</span><span class="hbtn">${icon('ic-more-vert')}</span></div>
+      <div class="msgs">
+        <span class="daychip">Today</span>
+        ${m('in', ['Kabir', '#f08a3c'], 'Morning! Did everyone get the brief for the new landing page?', '10:02 am')}
+        ${m('out', null, 'Yep, reading it now ☕', '10:04 am', true)}
+        ${m('out cont', null, 'I can take the hero section and the pricing cards', '10:04 am', true)}
+        ${m('in', ['Meera', '#2f9bd6'], 'Perfect. I will do the illustrations then', '10:09 am')}
+        ${m('in', ['Priya', '#c0478f'], `<div class="photo"></div>Sunset palette for the hero, thoughts?`, '4:10 pm')}
+        ${m('in cont', ['Priya', '#c0478f'], 'Final mockups are up 🎨', '4:12 pm')}
+        ${m('out', null, 'Love the warm gradient, ship it 🚀', '4:13 pm', true)}
+      </div>
+      <div class="composer">${icon('ic-attach-file')}${icon('wds-ic-sticker-smiley')}<span class="grow">Type a message</span>${icon('ic-mic')}</div>
+      `;
+    if (variant === 'viewer') document.querySelector('.body').insertAdjacentHTML('beforeend', `<div class="viewer"><div class="vh"><div class="av" style="background:#c0478f;width:40px;height:40px;font-size:15px">P</div>
+        <div class="t"><b>Priya</b><small>Today at 4:10 pm</small></div>
+        <div class="acts">${['ic-search','ic-description','wds-ic-send','ic-push-pin','wds-ic-sticker-smiley','ic-download','ic-more-vert'].map(i => icon(i)).join('')}<svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div></div>
+        <div class="stage"><div class="photo"></div></div>
+        <div class="thumbs"><div class="photo on"></div><div class="photo" style="filter:hue-rotate(90deg)"></div><div class="photo" style="filter:hue-rotate(200deg)"></div></div></div>`);
+  }
+  if (variant === 'viewer') document.getElementById('title').textContent = '(12) WhatsApp';
+</script>
+</body>
+</html>
